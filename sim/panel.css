@@ -1,0 +1,123 @@
+/* The simulator: a pill on the board, a panel beside it (below it on phones), and a card of sliders. */
+#simPill{left:12px;bottom:12px;gap:4px}
+#simPill button,.sp-run{min-height:40px;padding:0 16px 0 12px;border-radius:10px}
+#simPill .i{width:19px;height:19px}
+.sp-run{min-width:92px}
+.sp-run .i{fill:currentColor;stroke-width:1.2}
+#simPill .primary,.sp-run.primary{background:var(--band);color:#fff}
+@media(hover:hover){#simPill .primary:hover:not(:disabled){background:light-dark(#006d5d,#178c78)}}
+#simPill .primary.on,.sp-run.primary.on{background:#c8402b}
+body.h-sim #simPill{display:none}
+body.full #simPill{bottom:calc(12px + env(safe-area-inset-bottom));left:calc(12px + env(safe-area-inset-left))}
+#simCtl{left:12px;bottom:72px;display:grid;gap:10px;padding:12px 14px;width:min(320px,calc(100% - 24px));font-size:13.5px}
+#simCtl b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#simCtl label{display:grid;gap:2px;color:var(--sub)}
+#simCtl label>span{display:flex;justify-content:space-between}
+#simCtl .sw-row{grid-template-columns:1fr auto;align-items:center;min-height:36px;cursor:pointer}
+#simCtl output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#simCtl input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--coral);touch-action:none}
+#simCtl input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--band)}
+#simL{pointer-events:none}
+body.simrun .pt{cursor:pointer}
+
+#simP{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;background:var(--panel);box-shadow:inset 1px 0 0 var(--line)}
+#simP[hidden]{display:none}
+.sp-top{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 12px}
+.sp-tabs{display:flex;gap:2px;flex:1}
+.sp-tabs button{min-height:40px;padding:0 10px;background:transparent;box-shadow:none;color:var(--sub);border-radius:10px}
+.sp-tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--coral);border-radius:10px 10px 0 0}
+#spN{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#c8402b;color:#fff;font-size:12px;line-height:20px;font-variant-numeric:tabular-nums}
+#spErr{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:light-dark(#fde9e4,#3b1711);color:light-dark(#7d1f0d,#ffc4b6);font-size:13.5px;cursor:pointer;text-wrap:pretty}
+#spErr span{flex:1 1 180px}
+#spErr.info{background:var(--hover);color:var(--ink)}
+.sp-page{grid-row:3;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.sp-page[hidden]{display:none}
+.sp-foot{display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 12px;font-size:13px;color:var(--sub);box-shadow:inset 0 1px 0 var(--line)}
+.sp-foot [hidden]{display:none}
+.sp-foot select{flex:0 1 190px;min-width:0;color:var(--ink)}
+#spBoard{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#spIn{flex:1;min-height:40px;border:0;border-radius:var(--r-m);box-shadow:var(--lift);background:var(--field);padding:0 12px}
+.sp-ed{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;background:var(--field)}
+.sp-ed pre,#spCode,#spLog{margin:0;font:13px/20px ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;tab-size:2;letter-spacing:0}
+#spLines{padding:10px 8px 40px 12px;text-align:right;color:var(--sub);opacity:.75;user-select:none;-webkit-user-select:none}
+#spLines b{color:#fff;background:#c8402b;border-radius:4px;padding:1px 3px;margin-right:-3px}
+.sp-view{position:relative;overflow:hidden;border-left:1px solid var(--line)}
+#spHl,#spCode{position:absolute;left:0;top:0;padding:10px 12px 40px 10px;white-space:pre}
+#spHl{pointer-events:none;color:var(--ink);min-width:100%}
+#spCode{width:100%;height:100%;border:0;resize:none;background:transparent;color:transparent;caret-color:var(--coral);overflow:auto;outline-offset:-2px;-webkit-text-fill-color:transparent;user-select:text;-webkit-user-select:text}
+#spCode::selection{background:rgba(255,111,89,.3)}
+#spHl i{font-style:normal}
+#spHl .c{color:light-dark(#66776f,#7f958a)}#spHl .s{color:light-dark(#9c4a00,#f0b27a)}#spHl .p{color:light-dark(#7a3d9c,#d3a4ee)}#spHl .k{color:light-dark(#00695a,#5fd3bd)}#spHl .n{color:light-dark(#b3341f,#ff9a88)}#spHl .f{color:light-dark(#1d5fa8,#8fc4ff)}
+#spBlk{min-height:0;min-width:0;position:relative;overflow:hidden;background:var(--field)}
+#spBlk[hidden],.sp-ed[hidden]{display:none}
+#spBlk .injectionDiv{position:absolute;inset:0}
+#spBlk .hint{padding:16px}
+#spBlk .blocklySvg{border:0}
+.sp-ed:has(#spCode:read-only) #spCode{caret-color:transparent}
+#spBlk .blocklyToolbox{padding:6px 0;box-shadow:inset -1px 0 0 var(--line);width:112px;scrollbar-width:none;color:var(--ink);background:var(--panel)}
+#spBlk .blocklyToolboxCategory{height:40px;line-height:40px;margin:0;padding:0 6px 0 8px!important;border-left-width:6px!important}
+#spBlk .blocklyToolboxCategory *{padding-left:0!important;margin-left:0!important}
+#spBlk .blocklyToolboxCategoryIcon{display:none!important}
+#spBlk .blocklyToolboxCategoryLabel,#spBlk .blocklyTreeLabel{font:600 13px/40px inherit;font-size:13px;font-weight:600;letter-spacing:0}
+#spBlk .blocklyToolboxSelected{color:#fff}
+#spBlk .blocklyFlyoutLabelText{fill:var(--ink);font-weight:650}
+.blocklyDropDownDiv,.blocklyWidgetDiv{z-index:60}
+.blocklyDropDownDiv .blocklyMenuItem{min-height:36px;line-height:36px;padding-top:0;padding-bottom:0}
+#spAsk{width:min(400px,92vw)}
+#spAsk h2{margin:0 0 12px}
+.ask-row{display:flex;gap:8px}
+#spAskI{flex:1;min-width:0;min-height:46px;font-size:17px;border:0;border-radius:var(--r-m);box-shadow:var(--lift);background:var(--field);color:var(--ink);padding:0 12px}
+#spAskI[hidden],#spAskS[hidden],#spAskC[hidden]{display:none}
+#spAskS{width:46px;font-size:20px;justify-content:center;padding:0}
+#spLog{overflow:auto;padding:10px 14px;background:var(--field);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#spList{list-style:none;margin:0;padding:8px 12px;overflow:auto;display:grid;gap:8px;align-content:start}
+#spList button{width:100%;height:auto;padding:10px 12px;justify-content:flex-start;text-align:left;white-space:normal;font-weight:500;line-height:1.4;text-wrap:pretty}
+#spList .bad{box-shadow:var(--lift),inset 3px 0 0 #c8402b}
+#spList .fine{padding:14px 4px;color:var(--sub)}
+#sp-checks .hint{margin:0;padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+
+body.simopen .app{grid-template-columns:264px minmax(0,1fr) minmax(340px,30vw)}
+body.nopal.simopen .app,body.full.simopen .app{grid-template-columns:minmax(0,1fr) minmax(340px,30vw)}
+@media(max-width:1100px) and (min-width:761px){body.simopen aside{display:none}body.simopen .app,body.nopal.simopen .app,body.full.simopen .app{grid-template-columns:minmax(0,1fr) minmax(320px,44vw)}}
+@media(max-width:760px),(max-height:500px){
+  #simPill button{min-height:44px;padding:0 14px 0 11px}
+  #simPill [data-act=code]{padding:0;width:44px}#simPill [data-act=code] span{display:none}
+  body.simcard #ftl{display:none}
+  #simCtl{gap:2px 10px;padding:8px 14px 4px;grid-template-columns:auto minmax(0,1fr) auto;grid-auto-flow:dense;align-items:center;width:calc(100% - 24px)}
+  #simCtl b{grid-column:1/-1}
+  #simCtl label:not(.sw-row),#simCtl label:not(.sw-row)>span{display:contents}
+  #simCtl input[type=range]{grid-column:2;height:36px}
+  #simCtl output{grid-column:3;grid-row:auto;text-align:right;min-width:58px;order:0}
+  #simCtl .sw-row{grid-column:1/-1}
+  .sp-tabs button{min-height:44px;padding:0 9px}
+  .sp-run{min-width:88px;min-height:44px}
+  /* Blocks need the room: on a phone they take the whole screen until Run is pressed. */
+  body.simopen.simfull{grid-template-rows:minmax(0,1fr)}
+  body.simopen.simfull header,body.simopen.simfull .stage{display:none}
+  body.simopen.simfull .app,body.nopal.simopen.simfull .app,body.full.simopen.simfull .app{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+  body.simfull .sp-top{padding-top:max(8px,env(safe-area-inset-top));color-scheme:dark;background:var(--chrome);color:var(--ink)} /* dark, as the phone's own icons above it are light */
+  #spBlk .blocklyToolbox{width:88px}
+  #spBlk .blocklyToolboxCategory{height:44px;line-height:44px}
+  #spBoard{display:none}
+  #spIn{font-size:16px;min-height:44px}
+}
+@media(max-height:500px) and (min-width:761px){
+  body.simopen .playbar,body.simopen #ftl,body.simopen:not(.typing) #simPill,body.simopen.simcard #ftr{display:none}
+  body.simopen .stage{grid-template-rows:minmax(0,1fr)}
+  body.simopen #simCtl{bottom:12px}
+}
+@media(max-width:760px){
+  body.simopen aside,body.simopen .playbar{display:none}
+  body.simopen .stage{grid-template-rows:minmax(0,1fr)}
+  body.simopen .app,body.nopal.simopen .app,body.full.simopen .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,54%)}
+  body.simopen:not(.typing) #simPill{display:none}
+  body.simopen #simCtl{bottom:12px}
+  body.simopen.simcard #ftr{display:none}
+  #simP{order:3;box-shadow:inset 0 1px 0 var(--line)}
+  body.simopen.typing header{display:none}
+  body.simopen.typing{grid-template-rows:minmax(0,1fr)}
+  body.simopen.typing .stage{display:none}
+  body.simopen.typing .app{grid-template-rows:minmax(0,1fr)}
+  body.simopen.typing .sp-foot{display:none}
+  .sp-ed pre,#spCode{font-size:14px;line-height:21px}
+}
